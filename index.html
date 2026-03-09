@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aether Robotics | Гуманоидные роботы для бизнеса и дома</title>
+  <meta name="description" content="Премиальные гуманоидные роботы для бизнеса, сервиса и персональной помощи." />
+  <style>
+    :root {
+      --bg: #050914;
+      --bg-soft: #0a1322;
+      --bg-card: rgba(12, 20, 33, 0.82);
+      --line: rgba(145, 192, 255, 0.2);
+      --text: #eef6ff;
+      --muted: #a5bad5;
+      --blue: #00b8ff;
+      --blue-soft: #66d8ff;
+      --silver: #d6e3f4;
+      --white: #ffffff;
+      --success: #80f0ff;
+      --shadow: 0 24px 70px rgba(0, 0, 0, 0.42);
+      --radius: 20px;
+      --radius-sm: 14px;
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "SF Pro Display", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      line-height: 1.5;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 20% 18%, rgba(89, 168, 255, 0.22), transparent 32%),
+        radial-gradient(circle at 82% 12%, rgba(0, 190, 255, 0.18), transparent 28%),
+        linear-gradient(180deg, #0f2748 0%, #091122 30%, #060b15 62%, #04070d 100%);
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 8%, rgba(185, 233, 255, 0.15), transparent 18%),
+        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: auto, 46px 46px, 46px 46px;
+      mask-image: linear-gradient(180deg, black 0%, rgba(0, 0, 0, 0.9) 50%, transparent 100%);
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 105%, rgba(0, 174, 255, 0.18), transparent 40%),
+        radial-gradient(circle at 16% 92%, rgba(0, 129, 255, 0.1), transparent 24%),
+        radial-gradient(circle at 84% 90%, rgba(97, 184, 255, 0.1), transparent 24%);
+      filter: blur(18px);
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+      border-radius: 16px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(100% - 2rem, var(--max));
+      margin-inline: auto;
+    }
+
+    section {
+      padding: 88px 0;
+      position: relative;
+    }
+
+    .section-head {
+      max-width: 760px;
+      margin-bottom: 34px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--blue-soft);
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: var(--blue-soft);
+    }
+
+    h1, h2, h3 {
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 5.4vw, 4.5rem);
+      font-weight: 760;
+    }
+
+    h2 {
+      font-size: clamp(1.8rem, 3.6vw, 3rem);
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    h3 {
+      font-size: clamp(1.05rem, 2vw, 1.38rem);
+      margin-bottom: 8px;
+      font-weight: 630;
+    }
+
+    p {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .btn {
+      min-width: 150px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 22px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 0.97rem;
+      font-weight: 650;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      color: #04111c;
+      background: linear-gradient(135deg, #92e7ff 0%, var(--blue) 48%, #4d8dff 100%);
+      box-shadow: 0 12px 34px rgba(0, 184, 255, 0.35);
+    }
+
+    .btn-secondary {
+      background: rgba(10, 26, 44, 0.72);
+      color: var(--text);
+      border-color: rgba(120, 176, 234, 0.45);
+    }
+
+    .nav {
+      position: sticky;
+      top: 14px;
+      z-index: 30;
+      width: min(100% - 2rem, var(--max));
+      margin: 14px auto;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-radius: 999px;
+      background: rgba(7, 15, 28, 0.7);
+      border: 1px solid rgba(123, 176, 235, 0.2);
+      backdrop-filter: blur(10px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 720;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-mark {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: conic-gradient(from 130deg, #a8dcff, #39cfff, #8cf6ff, #8ba4ff);
+      box-shadow: 0 0 18px rgba(76, 200, 255, 0.58);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--white);
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 36px 0 70px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(120, 195, 255, 0.08) 0%, transparent 30%),
+        radial-gradient(circle at 50% 12%, rgba(206, 241, 255, 0.12), transparent 20%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.02fr 0.98fr;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-copy p {
+      margin-top: 18px;
+      max-width: 62ch;
+      font-size: 1.06rem;
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 640px;
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid rgba(153, 205, 255, 0.2);
+      background:
+        linear-gradient(180deg, rgba(138, 194, 247, 0.2) 0%, rgba(16, 29, 48, 0.7) 42%, rgba(5, 9, 20, 0.96) 100%),
+        url("https://images.unsplash.com/photo-1515630278258-407f66498911?auto=format&fit=crop&w=1200&q=80") center/cover no-repeat;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-visual::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 15%, rgba(231, 246, 255, 0.28), transparent 18%),
+        linear-gradient(180deg, rgba(9, 16, 28, 0.05) 0%, rgba(4, 8, 16, 0.18) 40%, rgba(4, 7, 13, 0.58) 100%);
+    }
+
+    .hero-visual img {
+      position: absolute;
+      bottom: 0;
+      right: 3%;
+      width: min(78%, 520px);
+      height: 92%;
+      object-fit: cover;
+      object-position: center top;
+      filter: drop-shadow(0 26px 40px rgba(0, 0, 0, 0.55));
+    }
+
+    .hero-caption {
+      position: absolute;
+      left: 24px;
+      bottom: 24px;
+      z-index: 1;
+      max-width: 220px;
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(8, 20, 34, 0.72);
+      border: 1px solid rgba(116, 183, 238, 0.3);
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-caption strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.92rem;
+      color: var(--silver);
+    }
+
+    .hero-caption span {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .floating-chip {
+      position: absolute;
+      z-index: 1;
+      padding: 9px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(106, 177, 240, 0.4);
+      background: rgba(7, 19, 33, 0.78);
+      color: var(--silver);
+      backdrop-filter: blur(6px);
+      font-size: 0.82rem;
+      animation: float 4.8s ease-in-out infinite;
+    }
+
+    .chip-1 { top: 20px; left: 18px; }
+    .chip-2 { right: 16px; top: 28%; animation-delay: 0.6s; }
+    .chip-3 { right: 28px; bottom: 30px; animation-delay: 1.1s; }
+
+    .stats {
+      max-width: 560px;
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(90px, 1fr));
+      gap: 10px;
+    }
+
+    .stat {
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line);
+      background: rgba(9, 18, 31, 0.72);
+      backdrop-filter: blur(8px);
+    }
+
+    .stat b {
+      display: block;
+      margin-bottom: 2px;
+      font-size: 1.2rem;
+      color: var(--blue-soft);
+    }
+
+    .grid-2,
+    .grid-3,
+    .grid-4 {
+      display: grid;
+      gap: 16px;
+    }
+
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .card {
+      padding: 22px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: linear-gradient(160deg, rgba(14, 24, 38, 0.9), rgba(7, 11, 20, 0.92));
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.24);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(111, 184, 243, 0.52);
+    }
+
+    .problem-list,
+    .solution-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .inline-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: var(--muted);
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      flex-shrink: 0;
+      margin-top: 7px;
+      border-radius: 50%;
+    }
+
+    .dot.warn {
+      background: #ffc576;
+      box-shadow: 0 0 12px rgba(255, 197, 118, 0.5);
+    }
+
+    .dot.good {
+      background: #79eaff;
+      box-shadow: 0 0 12px rgba(121, 234, 255, 0.5);
+    }
+
+    .feature-icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-content: center;
+      margin-bottom: 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(108, 181, 240, 0.38);
+      background: rgba(9, 27, 43, 0.7);
+      color: var(--blue-soft);
+      font-size: 1.15rem;
+    }
+
+    .use-case {
+      padding: 24px 16px;
+      text-align: center;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(13, 23, 36, 0.78);
+      font-weight: 560;
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .use-case:hover {
+      transform: translateY(-4px);
+      background: rgba(15, 30, 48, 0.95);
+    }
+
+    .model-card {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .model-card img {
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .model-body {
+      padding: 18px;
+    }
+
+    .model-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 12px 0 10px;
+      font-size: 0.95rem;
+      color: var(--silver);
+    }
+
+    .price-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(120, 180, 233, 0.45);
+      background: rgba(10, 31, 50, 0.8);
+      color: var(--blue-soft);
+      font-size: 0.88rem;
+    }
+
+    .internals {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .internals-visual {
+      position: relative;
+      min-height: 520px;
+      overflow: hidden;
+      border-radius: 24px;
+      border: 1px solid rgba(123, 186, 242, 0.28);
+      background:
+        linear-gradient(180deg, rgba(16, 30, 50, 0.3), rgba(5, 9, 18, 0.9)),
+        url("https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=1200&q=80") center/cover no-repeat;
+      box-shadow: var(--shadow);
+    }
+
+    .internals-visual::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(0, 194, 255, 0.12), transparent 35%, transparent 65%, rgba(0, 194, 255, 0.08)),
+        radial-gradient(circle at 62% 42%, rgba(0, 198, 255, 0.28), transparent 22%);
+    }
+
+    .scan-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(123, 240, 255, 0.9), transparent);
+      box-shadow: 0 0 18px rgba(123, 240, 255, 0.55);
+      animation: scan 6s linear infinite;
+    }
+
+    .internal-pin {
+      position: absolute;
+      max-width: 200px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(117, 184, 239, 0.35);
+      background: rgba(7, 18, 31, 0.74);
+      backdrop-filter: blur(8px);
+    }
+
+    .internal-pin strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--silver);
+      font-size: 0.92rem;
+    }
+
+    .internal-pin span {
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .pin-1 { top: 12%; left: 6%; }
+    .pin-2 { top: 41%; right: 5%; }
+    .pin-3 { bottom: 10%; left: 9%; }
+
+    .internal-specs {
+      display: grid;
+      gap: 14px;
+    }
+
+    .spec-bar {
+      padding: 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(117, 184, 239, 0.2);
+      background: rgba(10, 18, 31, 0.72);
+    }
+
+    .spec-bar b {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--silver);
+      font-size: 0.94rem;
+    }
+
+    .meter {
+      height: 8px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      margin-top: 10px;
+    }
+
+    .meter span {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #7cecff, #27b2ff, #84d7ff);
+      box-shadow: 0 0 18px rgba(39, 178, 255, 0.35);
+    }
+
+    .steps {
+      counter-reset: step;
+      display: grid;
+      gap: 14px;
+    }
+
+    .step {
+      position: relative;
+      padding: 16px 16px 16px 56px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(11, 20, 33, 0.8);
+    }
+
+    .step::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      left: 16px;
+      top: 15px;
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-content: center;
+      border-radius: 50%;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #05111d;
+      background: linear-gradient(120deg, var(--blue-soft), #89dcff);
+    }
+
+    .quote {
+      margin-bottom: 12px;
+      font-size: 1rem;
+      color: var(--silver);
+    }
+
+    .person {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .pricing-wrap {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 16px;
+    }
+
+    .price-card .amount {
+      margin: 8px 0 12px;
+      font-size: clamp(2.2rem, 6vw, 3.2rem);
+      font-weight: 760;
+      color: var(--white);
+    }
+
+    .price-card .amount small {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .check {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin: 18px 0 26px;
+    }
+
+    .check li {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      color: var(--muted);
+    }
+
+    .check li::before {
+      content: "✓";
+      width: 16px;
+      text-align: center;
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    details {
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: rgba(10, 18, 30, 0.76);
+    }
+
+    details + details {
+      margin-top: 10px;
+    }
+
+    summary {
+      position: relative;
+      padding-right: 18px;
+      list-style: none;
+      cursor: pointer;
+      font-weight: 620;
+      color: var(--silver);
+    }
+
+    summary::after {
+      content: "+";
+      position: absolute;
+      right: 0;
+      top: 0;
+      color: var(--blue-soft);
+      transition: transform 0.25s ease;
+    }
+
+    details[open] summary::after {
+      transform: rotate(45deg);
+    }
+
+    details p {
+      margin-top: 10px;
+      font-size: 0.96rem;
+    }
+
+    .final-cta {
+      padding: clamp(24px, 4vw, 50px);
+      border-radius: 24px;
+      text-align: center;
+      border: 1px solid rgba(116, 176, 232, 0.45);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(141, 221, 255, 0.16), transparent 32%),
+        linear-gradient(160deg, rgba(10, 28, 46, 0.92), rgba(7, 13, 23, 0.98));
+      box-shadow: var(--shadow);
+    }
+
+    footer {
+      padding: 28px 0 44px;
+      text-align: center;
+      font-size: 0.88rem;
+      color: #89a4c1;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px) scale(0.98);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes scan {
+      0% { top: 8%; }
+      100% { top: 88%; }
+    }
+
+    @media (max-width: 1020px) {
+      .hero {
+        min-height: auto;
+        padding-top: 24px;
+      }
+
+      .hero-grid,
+      .grid-2,
+      .grid-3,
+      .grid-4,
+      .internals,
+      .pricing-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-visual {
+        min-height: 540px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      section {
+        padding: 74px 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .btn {
+        width: 100%;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-visual {
+        min-height: 470px;
+      }
+
+      .hero-visual img {
+        width: 88%;
+        right: 6%;
+      }
+
+      .hero-caption,
+      .internal-pin {
+        position: static;
+        max-width: none;
+        margin: 12px;
+      }
+
+      .internals-visual {
+        min-height: auto;
+        padding: 14px 0 2px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="brand">
+      <span class="brand-mark"></span>
+      <span>AETHER ROBOTICS</span>
+    </div>
+    <div class="nav-links">
+      <a href="#capabilities">Возможности</a>
+      <a href="#use-cases">Сценарии</a>
+      <a href="#models">Модели</a>
+      <a href="#pricing">Цены</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy reveal">
+        <span class="eyebrow">Платформа гуманоидного ИИ</span>
+        <h1>Будущее человеческой помощи уже здесь</h1>
+        <p>
+          Гуманоидные роботы Aether работают, помогают и взаимодействуют с людьми
+          естественно. Они созданы для бизнеса, сервиса, логистики и персональной
+          поддержки дома.
+        </p>
+        <div class="btn-row">
+          <a href="#pricing" class="btn btn-primary">Запросить демо</a>
+          <a href="#models" class="btn btn-secondary">Оформить предзаказ</a>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <b>24/7</b>
+            <small>непрерывная работа</small>
+          </div>
+          <div class="stat">
+            <b>45%</b>
+            <small>снижение операционных затрат</small>
+          </div>
+          <div class="stat">
+            <b>12+</b>
+            <small>отраслей внедрения</small>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual reveal">
+        <img src="https://images.unsplash.com/photo-1531746790731-6c087fecd65a?auto=format&fit=crop&w=1000&q=80" alt="Гуманоидный робот на фоне футуристичного неба" />
+        <div class="floating-chip chip-1">Нейроядро Aether OS</div>
+        <div class="floating-chip chip-2">360° зрение и лидар</div>
+        <div class="floating-chip chip-3">Безопасная работа рядом с людьми</div>
+        <div class="hero-caption">
+          <strong>Skyframe Design</strong>
+          <span>Премиальный корпус, небесный свет и визуальный акцент на роботах нового поколения.</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Проблема / Решение</span>
+        <h2>Дефицит персонала и рост затрат требуют нового класса автоматизации</h2>
+      </div>
+      <div class="grid-2">
+        <article class="card reveal">
+          <h3>С чем сталкиваются компании</h3>
+          <div class="problem-list">
+            <div class="inline-item"><span class="dot warn"></span><span>Нехватка сотрудников тормозит сервис, логистику и ежедневные процессы.</span></div>
+            <div class="inline-item"><span class="dot warn"></span><span>Высокая стоимость персонала снижает маржу и предсказуемость расходов.</span></div>
+            <div class="inline-item"><span class="dot warn"></span><span>Повторяющиеся задачи приводят к ошибкам, усталости и просадке качества.</span></div>
+          </div>
+        </article>
+        <article class="card reveal">
+          <h3>Как это решают роботы Aether</h3>
+          <div class="solution-list">
+            <div class="inline-item"><span class="dot good"></span><span>Берут на себя рутинную и тяжёлую работу без перерывов и потери качества.</span></div>
+            <div class="inline-item"><span class="dot good"></span><span>Снижают нагрузку на штат и помогают масштабировать операции быстрее.</span></div>
+            <div class="inline-item"><span class="dot good"></span><span>Обеспечивают точное повторяемое выполнение задач в реальной среде.</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="capabilities">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Возможности робота</span>
+        <h2>Спроектирован для работы в среде, созданной для людей</h2>
+      </div>
+      <div class="grid-3">
+        <article class="card reveal"><div class="feature-icon">AI</div><h3>Естественный диалог</h3><p>Общение на естественном языке, понимание намерений и сценариев клиента или сотрудника.</p></article>
+        <article class="card reveal"><div class="feature-icon">VR</div><h3>Зрение и распознавание</h3><p>Распознаёт объекты, пространство, жесты и визуальный контекст в динамичной обстановке.</p></article>
+        <article class="card reveal"><div class="feature-icon">NX</div><h3>Автономная навигация</h3><p>Безопасно перемещается по помещениям благодаря картографии, лидарам и сенсорам.</p></article>
+        <article class="card reveal"><div class="feature-icon">MX</div><h3>Пластика движений</h3><p>Человекообразная кинематика, стабильный баланс и точные манипуляции руками.</p></article>
+        <article class="card reveal"><div class="feature-icon">24</div><h3>Круглосуточная работа</h3><p>Работает сменами, автоматически управляет зарядкой и удалённой диагностикой.</p></article>
+        <article class="card reveal"><div class="feature-icon">API</div><h3>Интеграция с бизнес-системами</h3><p>Подключается к ERP, CRM, POS и внутренним сервисам через защищённые интерфейсы.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="use-cases">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Сценарии применения</span>
+        <h2>Одна роботическая платформа для разных отраслей</h2>
+      </div>
+      <div class="grid-3">
+        <div class="use-case reveal">Отели</div>
+        <div class="use-case reveal">Розничные магазины</div>
+        <div class="use-case reveal">Склады и логистика</div>
+        <div class="use-case reveal">Больницы</div>
+        <div class="use-case reveal">Офисы</div>
+        <div class="use-case reveal">Домашние ассистенты</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="models">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Линейка моделей</span>
+        <h2>Выберите гуманоидного робота под ваши задачи</h2>
+      </div>
+      <div class="grid-3">
+        <article class="card model-card reveal">
+          <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=900&q=80" alt="Робот Aether S1" />
+          <div class="model-body">
+            <h3>Aether S1</h3>
+            <p>Модель для сервиса, ресепшн-зон и взаимодействия с гостями.</p>
+            <div class="model-meta"><span>Автономность: 16 ч</span><span>Нагрузка: 18 кг</span></div>
+            <span class="price-tag">от $39,000</span>
+          </div>
+        </article>
+        <article class="card model-card reveal">
+          <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=900&q=80" alt="Робот Aether X2" />
+          <div class="model-body">
+            <h3>Aether X2</h3>
+            <p>Универсальная корпоративная модель для навигации, доставки и складских задач.</p>
+            <div class="model-meta"><span>Автономность: 20 ч</span><span>Нагрузка: 25 кг</span></div>
+            <span class="price-tag">от $62,000</span>
+          </div>
+        </article>
+        <article class="card model-card reveal">
+          <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=900&q=80" alt="Робот Aether H3" />
+          <div class="model-body">
+            <h3>Aether H3</h3>
+            <p>Премиальный помощник для дома и персонального сопровождения руководителей.</p>
+            <div class="model-meta"><span>Автономность: 22 ч</span><span>Нагрузка: 15 кг</span></div>
+            <span class="price-tag">от $89,000</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="internals">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Внутренние механизмы</span>
+        <h2>Показываем не только корпус, но и инженерную начинку робота</h2>
+        <p>Секция акцентирует ключевые узлы: силовые приводы, сенсорный стек, вычислительный модуль и систему энергораспределения.</p>
+      </div>
+      <div class="internals">
+        <div class="internals-visual reveal">
+          <div class="scan-line"></div>
+          <div class="internal-pin pin-1">
+            <strong>Сенсорный модуль головы</strong>
+            <span>Камеры глубины, микрофонная матрица и лидар для ориентации и общения.</span>
+          </div>
+          <div class="internal-pin pin-2">
+            <strong>Сервоприводы и суставы</strong>
+            <span>Высокоточные моторы с обратной связью для мягких и устойчивых движений.</span>
+          </div>
+          <div class="internal-pin pin-3">
+            <strong>Энергоблок и вычислительное ядро</strong>
+            <span>Балансировка питания, охлаждение и бортовой AI-компьютер промышленного класса.</span>
+          </div>
+        </div>
+        <div class="internal-specs">
+          <article class="card reveal">
+            <h3>Инженерная архитектура Aether Core</h3>
+            <p>Каждый робот строится вокруг модульной платформы: это упрощает обслуживание, модернизацию и адаптацию под конкретный бизнес-сценарий.</p>
+          </article>
+          <div class="spec-bar reveal">
+            <b>Точность приводов</b>
+            <p>Микрокоррекция движений для безопасной работы рядом с людьми.</p>
+            <div class="meter"><span style="width: 92%;"></span></div>
+          </div>
+          <div class="spec-bar reveal">
+            <b>Плотность сенсоров</b>
+            <p>Комбинация зрения, глубины, касания и пространственного анализа.</p>
+            <div class="meter"><span style="width: 88%;"></span></div>
+          </div>
+          <div class="spec-bar reveal">
+            <b>Отказоустойчивость системы</b>
+            <p>Резервирование вычислений и самодиагностика критических узлов.</p>
+            <div class="meter"><span style="width: 95%;"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Как это работает</span>
+        <h2>Путь от выбора модели до полной автоматизации</h2>
+      </div>
+      <div class="steps">
+        <article class="step reveal"><h3>Выберите робота</h3><p>Подбираем модель под ваш формат работы, поток задач и уровень автономности.</p></article>
+        <article class="step reveal"><h3>Настройте AI-навыки</h3><p>Добавляем диалоги, роли, сценарии поведения и интеграции с вашими системами.</p></article>
+        <article class="step reveal"><h3>Доставка и установка</h3><p>Инженеры выполняют калибровку, запуск, проверку безопасности и обучение команды.</p></article>
+        <article class="step reveal"><h3>Запуск автоматизации</h3><p>Роботы выходят в рабочий режим с мониторингом, аналитикой и поддержкой.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Отзывы</span>
+        <h2>Компании уже используют Aether в реальных процессах</h2>
+      </div>
+      <div class="grid-3">
+        <article class="card reveal">
+          <p class="quote">«После внедрения Aether мы сократили нагрузку на стойку регистрации и ускорили обслуживание гостей.»</p>
+          <p class="person">Операционный директор, Horizon Hotels</p>
+        </article>
+        <article class="card reveal">
+          <p class="quote">«Роботы быстро интегрировались в складской контур и снизили количество повторяющихся ручных операций.»</p>
+          <p class="person">Директор по логистике, Nova Logistics</p>
+        </article>
+        <article class="card reveal">
+          <p class="quote">«В клинике роботы взяли на себя доставку и навигацию, а персонал переключился на более ценные задачи.»</p>
+          <p class="person">Администратор, Meridian Health</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="container pricing-wrap">
+      <article class="card price-card reveal">
+        <span class="eyebrow">Цены / Предзаказ</span>
+        <h2>Гибкие пакеты для запуска одного робота или целого парка</h2>
+        <p>Можно начать с одной модели или развернуть корпоративную программу на несколько площадок.</p>
+        <div class="amount">$39,000 <small>за робота от</small></div>
+        <ul class="check">
+          <li>Аппаратная платформа и базовый AI-стек</li>
+          <li>Установка и запуск на площадке</li>
+          <li>Подключение к API и внутренним системам</li>
+          <li>Пакеты обслуживания и поддержки</li>
+        </ul>
+        <a class="btn btn-primary" href="#footer-cta">Забронировать демо</a>
+      </article>
+      <article class="card reveal">
+        <h3>Enterprise-программа</h3>
+        <p>Для парков от 10 роботов, кастомных сценариев, аналитики и выделенной инженерной поддержки.</p>
+        <ul class="check" style="margin-top: 16px;">
+          <li>Персональный менеджер внедрения</li>
+          <li>Панель управления флотом роботов</li>
+          <li>Приоритетная замена узлов по SLA</li>
+          <li>Тонкая настройка AI-моделей под бизнес</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">FAQ</span>
+        <h2>Частые вопросы</h2>
+      </div>
+      <details class="reveal">
+        <summary>Насколько безопасны гуманоидные роботы рядом с людьми?</summary>
+        <p>Все модели оснащены системами обнаружения препятствий, аварийной остановкой, безопасными зонами и постоянной самодиагностикой.</p>
+      </details>
+      <details class="reveal">
+        <summary>Сколько обучения потребуется сотрудникам?</summary>
+        <p>Базовое обучение занимает 1-2 дня. Мы даём готовые сценарии, инструкции и сопровождение команды запуска.</p>
+      </details>
+      <details class="reveal">
+        <summary>Можно ли подключить роботов к текущим системам компании?</summary>
+        <p>Да. Поддерживаются интеграции с ERP, CRM, POS, складскими и внутренними платформами через API.</p>
+      </details>
+      <details class="reveal">
+        <summary>Как организовано обслуживание и ремонт?</summary>
+        <p>Проводится плановое сервисное обслуживание, удалённая диагностика и замена модулей по регламенту.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="footer-cta">
+    <div class="container">
+      <div class="final-cta reveal">
+        <span class="eyebrow">Финальный шаг</span>
+        <h2>Приведите будущее в свой бизнес уже сегодня</h2>
+        <p>Запустите гуманоидных роботов Aether там, где нужна надёжность, масштаб и премиальный технологичный опыт.</p>
+        <div class="btn-row" style="justify-content: center; margin-top: 18px;">
+          <a href="#pricing" class="btn btn-primary">Запросить демо</a>
+          <a href="#models" class="btn btn-secondary">Оформить предзаказ</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Aether Robotics. Все права защищены.
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
+
+    document.querySelectorAll(".reveal").forEach((el, i) => {
+      el.style.transitionDelay = `${Math.min(i * 0.035, 0.22)}s`;
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
